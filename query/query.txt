@@ -1,0 +1,170 @@
+create database Mooncakes;
+
+use Mooncakes
+
+create table profile (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(15) NOT NULL UNIQUE,
+    password VARCHAR(50) NOT NULL
+);
+
+create table categories (
+    category_id INT AUTO_INCREMENT PRIMARY KEY, 
+    category_name VARCHAR(100) UNIQUE NOT NULL
+);
+
+
+create table products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    category_id INT,
+    product_name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL (10,2) NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES categories (category_id)
+
+);
+
+create table cart (
+    cart_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES profile(user_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+
+create table flavors (
+    flavor_id INT AUTO_INCREMENT PRIMARY KEY,
+    flavor_name VARCHAR(50)
+);
+
+create table cart_items (
+    cart_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    cart_id INT,
+    product_id INT,
+    flavor_id INT,
+    customization_info TEXT,
+    quantity INT NOT NULL,
+    subtotal_price DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (cart_id) REFERENCES Cart(cart_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id),
+    FOREIGN KEY (flavor_id) REFERENCES Flavors(flavor_id)
+);
+
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    total_amount DECIMAL(10, 2),
+    status VARCHAR(50),
+    FOREIGN KEY (user_id) REFERENCES profile (user_id)
+);
+
+CREATE TABLE Order_Items (
+    order_item_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    product_id INT,
+    flavor_id INT,
+    customization_info TEXT,
+    quantity INT NOT NULL,
+    subtotal_price DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES products(product_id),
+    FOREIGN KEY (flavor_id) REFERENCES flavors(flavor_id)
+);
+
+CREATE TABLE Payments (
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    payment_method VARCHAR(50),
+    payment_status VARCHAR(50),
+    transaction_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id)
+);
+
+
+
+
+INSERT INTO products ( category_id, product_name, price) VALUES
+(1, 'Daisy Birthday Cake', '500'),
+(1, 'Ribbon Coquette Birthday Cake', '500'),
+(1, 'Hello Kitty Birthday Cake', '800'),
+(1, 'Batman Birthday Cake', '800'),
+(1, 'Superman Birthday Cake', '1000'),
+(1, 'Beer Birthday Cake', '700'),
+(1, 'Minions Birthday Cake', '1200'),
+(1, 'Minecraft Birthday Cake', '1000'),
+(2, '2 Tier Floral cake', '3000'),
+(2, '2 Tier Pearl Cake', '2500'),
+(2, '2 Tier Ocean Cake', '2500'),
+(3, 'Graduation Cap Cake', '800'),
+(3, 'Champagne Cake', '700'),
+(4, 'Pink Christening cake', '700'),
+(4, 'Blue Christening cake', '700'),
+(5, 'Banana muffin cupcakes', '600'),
+(5, 'Carrot cupcake', '650'),
+(5, 'Coconut cupcake', '550'),
+(5, 'Mocha cupcakes', '600'),
+(5, 'Brownies', '800'),
+(5, 'Cookies', '800'),
+(6, 'Classic Cheesecake', '900'),
+(6, 'Biscoff Cheesecake', '1120'),
+(6, 'Blueberry cheesecake', '1000'),
+(6, 'Burnt Basque Cheesecake', '600'),
+(7, 'Cookies and cream ice cream cake', '900'),
+(7, 'Mint chocolate chip cake', '850'),
+(7, 'Chocolate ice cream  cake', '850'),
+(7, 'Vanilla ice cream cake', '850'),
+(7, 'Rocky Road ice cream cake', '900'),
+(8, 'Chocolate Mousse Cake', '800'),
+(8, 'Ube Mousse Cake', '800'),
+(8, 'Mango Mousse Cake', '800');
+
+
+INSERT INTO categories (category_name) VALUES
+('Birthday cakes'),
+('Wedding Cakes'),
+('Graduation Cakes'),
+('Christening Cake'),
+('Cupcakes and Minis'),
+('Cheesecakes'),
+('Ice Cream Cakes'),
+('Mousse Cakes');
+
+INSERT INTO flavors (flavor_name) VALUES
+('Classic Chocolate'),
+('Classic Vanilla'),
+('Strawberry'),
+('Matcha'),
+('Mocha'),
+('Cookies and Cream'),
+('Salted Caramel'),
+('Pistachio'),
+('Hazlenut'),
+('Ube'),
+('Red Velvet'),
+('Blueberry');
+
+
+[FOR BEST SELLERS]
+
+SELECT 
+    p.product_id,
+    p.name,
+    SUM(oi.quantity) AS total_sold
+FROM 
+    products p
+JOIN 
+    order_items oi ON p.product_id = oi.product_id
+JOIN 
+    orders o ON oi.order_id = o.order_id
+WHERE 
+    p.category_id = (SELECT category_id FROM categories WHERE category_name = 'Cake')
+GROUP BY 
+    p.product_id, p.name
+ORDER BY 
+    total_sold DESC
+LIMIT 10;

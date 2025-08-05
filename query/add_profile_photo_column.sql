@@ -1,0 +1,1 @@
+ALTER TABLE profile ADD COLUMN profile_photo VARCHAR(255) DEFAULT NULL; 
