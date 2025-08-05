@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - About Me</title>
+  <style>
+    /* Reset and basics */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #590d22; /* dark red background */
+      color: #590d22;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      color: #a4133c; /* bright red links */
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #590d22;
+    }
+
+    /* Navbar */
+    header {
+      background: white;
+      box-shadow: 0 2px 6px rgb(89 13 34 / 0.1);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      user-select: none;
+      color: #590d22;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #590d22;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #590d22;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #a4133c;
+      font-weight: 700;
+    }
+
+    /* Container */
+    main.about-container {
+      max-width: 900px;
+      margin: 2rem auto 4rem auto;
+      background: white; /* white island */
+      padding: 2rem 3rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.1);
+      flex-grow: 1;
+      color: #590d22;
+    }
+
+    /* About Me Intro */
+    .about-intro {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .about-intro strong {
+      font-weight: 700;
+      color: #a4133c;
+    }
+
+    /* Section Title */
+    h2.section-title {
+      color: #a4133c;
+      border-left: 4px solid #a4133c;
+      padding-left: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      user-select: none;
+    }
+
+    /* Resume Sections */
+    .resume-section {
+      margin-bottom: 2.5rem;
+    }
+
+    /* Resume Entry */
+    .resume-entry {
+      border-left: 3px solid #a4133c;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .resume-entry h3 {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+      user-select: none;
+    }
+
+    .resume-entry h4 {
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .resume-entry .subheading {
+      font-style: italic;
+      color: #a65c6a;
+      margin-bottom: 0.25rem;
+      user-select: text;
+    }
+
+    .resume-entry .date {
+      font-size: 0.9rem;
+      color: #b47a8a;
+      margin-bottom: 0.5rem;
+      user-select: text;
+    }
+
+    /* List styling */
+    .resume-entry ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      color: #6e2a3a;
+    }
+
+    .resume-entry ul li {
+      margin-bottom: 0.3rem;
+      user-select: text;
+    }
+
+    /* Technical Skills tags */
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 0.5rem;
+    }
+
+    .skill-tag {
+      background-color: #f4dada;
+      border: 1px solid #a4133c;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #a4133c;
+      user-select: text;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgb(164 19 60 / 0.2);
+      transition: background-color 0.3s ease;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background-color: #e6b2b7;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+      }
+      header {
+        padding: 1rem;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+      main.about-container {
+        padding: 1.5rem 1.5rem;
+        margin: 1rem;
+      }
+      .about-intro {
+        font-size: 1rem;
+      }
+      h2.section-title {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PORTFOLIO</h1>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="VILLACURAhome.html" tabindex="1">HOME</a></li>
+        <li><a href="VILLACURAaboutme.html" class="active" tabindex="2">ABOUT ME</a></li>
+        <li><a href="VILLACURAskills.html" tabindex="3">SKILLS</a></li>
+        <li><a href="VILLACURAcontact.html" tabindex="5">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="about" class="about-container">
+    <section class="about-intro">
+      <p>
+        <strong>I'm VILLACURA, PAUL BENEDICT R. </strong> from <strong>Tugbungan, Zamboanga City.</strong> I'm a student and aspiring developer with a passion for technology and a drive to learn and grow. Though I can be a bit shy,
+        I'm always eager to explore new ideas and improve my skills. I enjoy building creative, user-friendly solutions whether through personal projects or team collaborations. Currently, I'm diving into web development and software design, with the goal of becoming a professional developer who creates meaningful and impactful work.
+      </p>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="section-title">Resume</h2>
+
+      <!-- Education -->
+      <div class="resume-education resume-entry">
+        <h3>Education</h3>
+
+        <div>
+          <h4>Bachelor of Science in Information Technology</h4>
+          <div class="subheading">Western Mindanao State University</div>
+          <div class="date">2021 - Present</div>
+        </div>
+
+        <div>
+          <h4>Senior High School</h4>
+          <div class="subheading">Saint Joseph School Foundation, Inc.</div>
+          <div class="date">2021 - 2023</div>
+        </div>
+
+        <div>
+          <h4>High School</h4>
+          <div class="subheading">Bethany Child Development Center</div>
+          <div class="date">2016 - 2021</div>
+        </div>
+
+        <div>
+          <h4>Elementary School</h4>
+          <div class="subheading">Tetuan Central School Sped Center</div>
+          <div class="date">2011 - 2016</div>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="resume-work resume-entry">
+        <h3>Work Experience</h3>
+
+        <div>
+          <h4>Waiter / Lion Dancer</h4>
+          <div class="subheading">Zamboanga Seafood House</div>
+          <div class="date">2024 - 2025</div>
+          <ul>
+            <li>Waiter at Special Events</li>
+            <li>Lion Dancer every Chinese New Year</li>
+            <li>Customer service and assistance</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="resume-certifications resume-entry">
+        <h3>Certifications</h3>
+
+        <div>
+          <h4>Web Development Fundamentals</h4>
+          <div class="subheading">Self-taught</div>
+          <div class="date">2023</div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="resume-skills resume-entry">
+        <h3>Technical Skills</h3>
+
+        <div class="skills-tags" aria-label="Technical skills list">
+          <span class="skill-tag">HTML &amp; CSS</span>
+          <span class="skill-tag">JavaScript (Basic)</span>
+          <span class="skill-tag">Computer Hardware Troubleshooting (Not complex)</span>
+          <span class="skill-tag">Router Setup and Configuration</span>
+          <span class="skill-tag">Windows Operating System</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Optional JS to handle active nav link highlighting on scroll (basic)
+    const sections = document.querySelectorAll("main > section, main > div");
+    const navLinks = document.querySelectorAll("nav ul li a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 150;
+        if (pageYOffset >= sectionTop) {
+          current = section.id || section.parentElement.id || "";
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

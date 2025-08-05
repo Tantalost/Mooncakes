@@ -1,0 +1,306 @@
+<?php
+session_start();
+include '../php/database.php';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mooncakes</title>
+    <link rel="stylesheet" href="..\css\index.css">
+    <link rel="stylesheet" href="..\css\modal.css">
+</head>
+<!--NAVIGATION BAR-->
+    <header>
+        <div class="nav-container">
+            <div class="top-nav">
+                <a href="index.php" class="logo">MOONCAKES</a>
+                <div class="search-container">
+                    <input class="text" type="search" placeholder="Search Our Finest Cakes & Sweets">
+                    
+                    <button class="search-button">
+                        <svg fill="#666" width="20px" height="20px" viewBox="0 -0.24 28.423 28.423" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.953,2.547A12.643,12.643,0,1,0,27.6,15.19,12.649,12.649,0,0,0,14.953,2.547Zm0,2A10.643,10.643,0,1,1,4.31,15.19,10.648,10.648,0,0,1,14.953,4.547Z"/>
+                            <path d="M30.441,28.789l-6.276-6.276a1,1,0,1,0-1.414,1.414L29.027,30.2a1,1,0,1,0,1.414-1.414Z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="icons-container">
+                    <header class="profile">
+                        <div class="dropdown" id="profile-dropdown">
+                            <div class="icon-wrapper">
+                                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                </svg>
+                            </div>
+                            <div class="dropdown-content">
+                                <a href="../html/profile.php" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="8" r="4"/>
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    </svg>
+                                    My Profile
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="../php/logIN.php" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                        <polyline points="16 17 21 12 16 7"></polyline>
+                                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                                    </svg>
+                                    Log Out
+                                </a>
+                            </div>
+                        </div>
+
+                    <div class="icon-wrapper"><a href="../html/cart.php">
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M4 4h2l2 11h10l2-7H8"/>
+                            <circle cx="10" cy="19" r="1"/>
+                            <circle cx="18" cy="19" r="1"/>
+                        </svg>
+                        <span class="cart-badge"></span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom-nav">
+                <ul class="menu">
+                    <li><a href="../html/index.php" class="menu-item">Home</a></li>
+                    <ul class="navbar-menu">
+                        <li class="dropdown">
+                            <a href="../html/products.php" class="menu-item">Categories <i class="dropdown-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="products.php#bday">Birthday Cakes</a></li>
+                                <li><a href="products.php#wedding">Wedding Cakes</a></li>
+                                <li><a href="products.php#graduation">Graduation Cakes</a></li>
+                                <li><a href="products.php#christening">Christening Cakes</a></li>
+                                <li><a href="products.php#cupcakes">Cupcakes and Minis</a></li>
+                                <li><a href="products.php#cheesecakes">Cheesecakes</a></li>
+                            </ul>
+                        </li>
+                    
+                        <li class="dropdown">
+                            <a href="../html/flavours.php" class="menu-item">Flavours <i class="dropdown-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="flavours.php#chocolate">Classic Chocolate</a></li>
+                                <li><a href="flavours.php#vannila">Classic Vanilla</a></li>
+                                <li><a href="flavours.php#strawberry">Strawberry</a></li>
+                                <li><a href="flavours.php#blueberry">Blueberry</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <li><a href="../html/index.php#best-cakes" class="menu-item">Best Sellers</a></li>
+                    <li><a href="../html/aboutUS.php" class="menu-item">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <script src="../js/icon.js"></script>
+<body>
+<script src="../js/script.js" defer></script>
+
+<main>
+<!--LANDING PAGE-->
+
+    <div class="home">
+        <div class="text-container"> 
+            <h1>Mooncakes</h1>
+            <p class="subtitle">Indulge in Artful Sweetness.</p>
+            <button class="shop-now" onclick="window.location.href='products.php'">Shop Now</button>
+        </div>
+        </div>
+    </div>
+
+    <!--BEST SELLERS-->
+
+    <section class="best">
+        <div class="best-cakes" id="best-cakes">
+                <div class="best">
+                    <h2> BEST SELLERS </h3>
+                </div>
+
+            <div class="cakes">
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/products/biscoff cheskick.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Biscoff Cheesecake</h2>
+                    <button class="order-button"><a href="order_form.php">Order Now</a></button>
+                    <button class="order-button" onclick="addToCart(1)">Add to cart</button>
+                </div>
+
+            <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/products/coc.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Coquette Birthday Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(2)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c3.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Strawberry Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(3)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c4.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Chocolate Heart Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(4)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c5.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Pistachio Cream Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(5)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c6.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Strawberry Swirlled Cheesecake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(6)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c7.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name"> Red Velvet Cream Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(7)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c8.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Classic Vanilla Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(8)">Add to cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img src="../img/c9.jpg" alt="Matcha Cake" class="product-image">
+                        <button class="hover-button" id="quickViewBtn">Quick View</button>
+                    </div>
+                    <h2 class="product-name">Mocha Cake</h2>
+                    <button class="order-button">Order Now</button>
+                    <button class="order-button" onclick="addToCart(9)">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+      <!--FOOTER-->
+        <footer class="footer">
+            <div class="footer-content">
+              <div class="footer-column">
+                <h3 class="footer-heading">INFORMATION</h3>
+                <ul class="footer-links">
+                  <li><a href="#">About Us</a></li>
+                  <li><a href="#">FAQs</a></li>
+                </ul>
+              </div>
+              
+              <div class="footer-column">
+                <h3 class="footer-heading">CUSTOMER SERVICE</h3>
+                <ul class="footer-links">
+                  <li><a href="#">Privacy Policy</a></li>
+                  <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+              </div>
+              
+              <div class="footer-column">
+                <h3 class="footer-heading">CONTACT US</h3>
+                <ul class="footer-links">
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                    </svg>
+                    <a href="mailto:info@example.com">info@example.com</a>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 15.5C18.8 15.5 17.5 15.3 16.4 14.9C16.1 14.8 15.7 14.9 15.5 15.1L13.2 17.4C10.4 15.9 8 13.6 6.6 10.8L8.9 8.5C9.1 8.3 9.2 7.9 9.1 7.6C8.7 6.5 8.5 5.2 8.5 4C8.5 3.5 8 3 7.5 3H4C3.5 3 3 3.5 3 4C3 13.4 10.6 21 20 21C20.5 21 21 20.5 21 20V16.5C21 16 20.5 15.5 20 15.5ZM19 12H21C21 7 17 3 12 3V5C15.9 5 19 8.1 19 12ZM15 12H17C17 9.2 14.8 7 12 7V9C13.7 9 15 10.3 15 12Z"/>
+                    </svg>
+                    <a href="tel:+1234567890">+1 (234) 567-890</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="footer-copyright">
+              &copy; 2025 Company Name. All Rights Reserved.
+            </div>
+          </footer>
+    </main>
+
+<div id="productModal"></div>
+<script>
+function addToCart(productId) {
+    fetch('../php/add_to_cart.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `product_id=${productId}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('Item added to cart successfully!');
+            // Update cart badge if it exists
+            const badge = document.querySelector('.cart-badge');
+            if (badge) {
+                const currentCount = parseInt(badge.textContent || '0');
+                badge.textContent = currentCount + 1;
+                badge.style.display = 'block';
+            }
+        } else {
+            if (data.message.includes('Please log in')) {
+                window.location.href = '../php/logIN.php';
+            } else {
+                alert(data.message);
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while adding the item to cart');
+    });
+}
+</script>
+
+<script src="../js/icon.js"></script>
+<script src="../js/script.js" defer></script>
+<script src="../js/modal.js" defer></script>
+</body>
+</html>

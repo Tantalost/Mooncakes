@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - Skills</title>
+  <style>
+    /* Reset and basics */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #590d22; /* dark red background */
+      color: #590d22;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar styling */
+    header {
+      position: sticky;
+      top: 0;
+      background: white; /* white navbar */
+      box-shadow: 0 2px 6px rgb(89 13 34 / 0.1);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      color: #590d22;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #590d22;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #590d22;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #a4133c;
+      font-weight: 700;
+    }
+
+    /* Container for Skills */
+    main {
+      max-width: 900px;
+      margin: 3rem auto 4rem auto;
+      padding: 0 1rem;
+      background: white; /* white island */
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.1);
+      flex-grow: 1;
+      color: #590d22;
+    }
+
+    h1.section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      user-select: none;
+      color: #a4133c;
+    }
+
+    .skills-container {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .skill-card {
+      background-color: white;
+      padding: 1.5rem 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.05);
+      min-width: 150px;
+      max-width: 180px;
+      text-align: center;
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+      cursor: default;
+      outline-offset: 3px;
+      border: 2px solid #a4133c;
+    }
+
+    .skill-card:hover,
+    .skill-card:focus-visible {
+      box-shadow: 0 12px 36px rgba(164, 19, 60, 0.3);
+      outline: 3px solid #a4133c;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+      color: #590d22;
+    }
+
+    .skill-level {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #6e2a3a;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 1rem;
+      }
+
+      .skills-container {
+        gap: 1rem;
+      }
+      
+      .skill-card {
+        min-width: 130px;
+        max-width: 140px;
+        padding: 1rem 1.25rem;
+      }
+      
+      h1.section-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PORTFOLIO</h1>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="VILLACURAhome.html" tabindex="1">HOME</a></li>
+        <li><a href="VILLACURAaboutme.html" tabindex="2">ABOUT ME</a></li>
+        <li><a href="VILLACURAskills.html" class="active" tabindex="3">SKILLS</a></li>
+        <li><a href="VILLACURAcontact.html" tabindex="5">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="skills">
+    <h1 class="section-title">My Skills</h1>
+    <div class="skills-container" role="list" aria-label="List of skills">
+      <div class="skill-card" role="listitem" tabindex="0">
+        <div class="skill-name">HTML</div>
+        <div class="skill-level">Intermediate</div>
+      </div>
+      <div class="skill-card" role="listitem" tabindex="0">
+        <div class="skill-name">CSS</div>
+        <div class="skill-level">Intermediate</div>
+      </div>
+      <div class="skill-card" role="listitem" tabindex="0">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-level">Beginner</div>
+      </div>
+      <div class="skill-card" role="listitem" tabindex="0">
+        <div class="skill-name">PHP</div>
+        <div class="skill-level">Beginner</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Optional JS to highlight nav links on scroll
+    const navLinks = document.querySelectorAll('nav ul li a');
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY || window.pageYOffset;
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+      });
+
+      // Since this is a single section page example,
+      // we'll just keep Skills active.
+      // For multi-section sites, add logic here to highlight based on scroll.
+      const skillsLink = document.querySelector('nav ul li a[href="skills.html"]');
+      if (skillsLink) skillsLink.classList.add('active');
+    });
+  </script>
+</body>
+</html>

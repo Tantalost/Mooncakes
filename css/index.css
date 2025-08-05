@@ -1,0 +1,489 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: Arial, sans-serif;;
+}
+
+/* NAVBAR */
+.nav-container {
+    background-color: #7AB2B2;
+}
+
+.top-nav {
+    padding: 15px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    color: #EEF7FF;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.search-container {
+    position: relative;
+    display: flex;
+    width: 300px;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    left: 14%;
+    border: 2px solid #EEF7FF;
+    border-radius: 25px;
+}
+
+.text {
+    width: 100%;
+    padding: 10px 40px 10px 15px; 
+    border: 1px solid #EEF7FF;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.search-button svg {
+    width: 18px;
+    height: 18px;
+    fill: #4D879C;
+}
+
+
+.icons-container {
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+}
+
+.icon-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.icon {
+    color: white;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.icon-wrapper {
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.icon-wrapper:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.icon {
+    display: block;
+}
+
+.profile {
+    background-color: #75b1b0;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.dropdown-content {
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+
+.dropdown.active .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: 12px 16px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-item svg {
+    margin-right: 10px;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 4px 0;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.bottom-nav {
+    padding: 12px 50px;
+    background-color: #CDE8E5;
+}
+
+
+.menu {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.menu-item {
+    color: #4D879C;
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.menu-item:hover {
+    color: #7AB2B2;
+}
+
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar menu */
+.navbar-menu {
+    display: flex;
+    gap: 20px; 
+}
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+}
+
+/* Dropdown menu*/
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #EEF7FF;
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    z-index: 1000;
+}
+
+/* Dropdown items */
+.dropdown-menu li {
+    padding: 10px 15px;
+    white-space: nowrap;
+}
+
+/* Dropdown links */
+.dropdown-menu li a {
+    text-decoration: none;
+    color: black;
+    display: block;
+}
+
+/* Hover effect for dropdown links */
+.dropdown-menu li:hover {
+    background-color: #CDE8E5;
+}
+
+/* Show dropdown when hovering over the parent */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Dropdown arrow */
+.dropdown-arrow {
+    border: solid #4D879C;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 3px;
+    margin-left: 5px;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+/* Rotate arrow on hover */
+.dropdown:hover .dropdown-arrow {
+    transform: rotate(225deg);
+}
+
+
+
+/*LANDING PAGE*/
+
+.home {
+    background-image: url("../img/Home.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    /*background-attachment: fixed;*/
+    height: 100vh;
+}
+
+.text-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #EEF7FF;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+}
+
+.shop-now {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid white;
+    border-radius: 25px;
+    background-color: rgba(255, 255, 255, 0.2);
+    font-size: 1.1rem;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.3s ease;
+    color: #EEF7FF;
+}
+
+.shop-now:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/*BEST SELLERS*/
+
+.best-cakes {
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #EEF7FF;
+}
+
+.best {
+    text-align: center;
+    font-size: 24px;
+    padding: 0px;
+    font-weight: bold;
+    position: relative;
+    color: #7AB2B2;
+}
+
+.cakes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    width: 350px;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    background-color: rgba(205, 232, 229, 0.7); /* 50% opacity */
+
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #EEF7FF;
+}
+
+.product-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: opacity 0.3s ease;
+}
+
+.image-container:hover .product-image {
+    opacity: 0.4;
+}
+
+.hover-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #4D879C;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* Prevents the button from interfering with hover */
+}
+
+.image-container:hover .hover-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hover-button:hover {
+    transform: translate(-50%, calc(-50% - 5px)); 
+}
+
+
+.product-name {
+    color: #4D879C;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.order-button {
+    background-color: #4D879C;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 0;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.order-button a {
+    color: white;
+    text-decoration: none;
+}
+
+.order-button:hover {
+    background-color: #3a6a7d;
+    transform: translateY(-2px);
+}
+
+/*MODAL*/
+
+
+
+/*FOOTER*/
+
+.footer {
+    background-color: #7fbfb8;
+    color: white;
+    padding: 40px 20px 20px;
+  }
+  
+  .footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  
+  .footer-column {
+    margin-bottom: 20px;
+    min-width: 200px;
+  }
+  
+  .footer-heading {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+  
+  .footer-links {
+    list-style: none;
+  }
+  
+  .footer-links li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  
+  .footer-links a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+  
+  .icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    fill: white;
+  }
+  
+  .footer-copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+  }
+
+ 

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - Villacura, Paul Benedict R.</title>
+  <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #590d22, #a4133c);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #590d22;
+    }
+
+    header {
+      background: white;
+      border-bottom: 3px solid #a4133c;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      user-select: none;
+      color: #590d22;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #590d22;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    nav ul li a:hover {
+      color: #a4133c;
+    }
+
+    main {
+      background: white;
+      max-width: 600px;
+      margin: 3rem auto 4rem auto;
+      padding: 2.5rem 2rem 3rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(164, 19, 60, 0.2);
+      text-align: left;
+      color: #590d22;
+      flex-grow: 1;
+    }
+
+    .profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 4px 12px rgba(164, 19, 60, 0.6);
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 1.5rem auto;
+      background-color: #a4133c;
+      user-select: none;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    div.description p {
+      margin-bottom: 1rem;
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    div.description ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    div.description ul li {
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    button#contactBtn, button#backBtn {
+      background-color: #a4133c;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(164, 19, 60, 0.7);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      display: block;
+      margin: 0.5rem auto;
+    }
+
+    button#contactBtn:hover, button#backBtn:hover {
+      background-color: #590d22;
+      box-shadow: 0 6px 14px rgba(89, 13, 34, 0.9);
+    }
+
+    @media (max-width: 650px) {
+      main {
+        margin: 2rem 1rem 3rem 1rem;
+        padding: 2rem 1.5rem 2.5rem 1.5rem;
+      }
+      h2 {
+        font-size: 1.75rem;
+      }
+      div.description p,
+      div.description ul li {
+        font-size: 1rem;
+      }
+      .profile-img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PORTFOLIO</h1>
+    <nav>
+      <ul>
+        <li><a href="VILLACURAhome.html" tabindex="1">HOME</a></li>
+        <li><a href="VILLACURAaboutme.html" tabindex="2">ABOUT ME</a></li>
+        <li><a href="VILLACURAskills.html" tabindex="3">SKILLS</a></li>
+        <li><a href="VILLACURAcontact.html" tabindex="5">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <img
+      src="pfp.jpg"
+      alt="Profile Picture"
+      class="profile-img"
+      loading="lazy"
+      width="140"
+      height="140"
+    />
+    <h2>VILLACURA, PAUL BENEDICT R.</h2>
+    <div class="description">
+      <p>
+        Hey! I’m Paul, currently surviving college as an IT student (powered mostly by caffeine and deadline panic). I enjoy coding, designing, and occasionally yelling at my screen until things magically work.
+      </p>
+      <p>
+        I like turning ideas into working systems, especially when I get to make things both functional and aesthetic.
+      </p>
+      <p>Tools I use regularly:</p>
+      <ul>
+        <li>Figma (for the blueprint of our systems)</li>
+        <li>PHP, MySQL, HTML/CSS, and JavaScript (for making things work)</li>
+        <li>VS Code (The application that I use)</li>
+        <li>Stack Overflow (basically my co-pilot)</li>
+      </ul>
+      <button id="contactBtn" aria-label="Get in Touch" onclick="window.location.href='VILLACURAcontact.html'">
+        Get in Touch
+      </button>
+   <button id="backBtn" aria-label="Go Back" onclick="window.location.href='index.html'">
+  Go Back
+   </button>
+    </div>
+  </main>
+</body>
+</html>
